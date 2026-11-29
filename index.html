@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Etekcity scale diagnostic</title>
+<script defer src="decoder.js"></script>
+<script defer src="diagnostic.js"></script>
+<style>
+:root {color-scheme:dark; font:16px/1.5 system-ui,sans-serif; background:#101b21; color:#f0f8f7}
+body {margin:0 auto; max-width:38rem; padding:1rem}
+h1 {font-size:1.65rem; line-height:1.2}
+h2 {font-size:1.1rem}
+p {margin:.6rem 0}
+button {font:inherit; min-height:44px; padding:.5rem .85rem; background:#b5eddb; color:#112d2a; border:0; border-radius:.6rem; font-weight:650}
+button:disabled {background:#283c43; color:#adbdc2}
+:focus-visible {outline:3px solid #ffc178; outline-offset:3px}
+.actions {display:flex; flex-wrap:wrap; gap:.5rem}
+.reading {margin:1rem 0; padding:1rem; text-align:center; border:1px solid #48716e; background:#172a30; border-radius:1rem}
+#weight {display:block; font-size:clamp(3rem,15vw,5rem); line-height:1.15; font-variant-numeric:tabular-nums}
+.muted {color:#bbcecf}
+textarea {width:100%; box-sizing:border-box; min-height:12rem; margin:.65rem 0; padding:.6rem; border:1px solid #48716e; border-radius:.5rem; background:#0b151a; color:inherit; font: .8rem/1.5 monospace}
+</style>
+</head>
+<body>
+<main>
+<h1>Etekcity scale diagnostic</h1>
+<p class="muted">ENS-C551S-SCA · Bluefy · FFF1 notifications</p>
+<div class="actions">
+<button id="connect" type="button">Connect</button>
+<button id="disconnect" type="button" disabled>Disconnect</button>
+</div>
+<p id="connection" role="status">Disconnected.</p>
+<section class="reading" aria-label="Live scale measurement">
+<strong id="weight">—</strong>
+<p id="stability">Waiting for a reading.</p>
+</section>
+<p class="muted">Grams are provisional until the scale’s unit and zero behavior are checked. The stability flag is tentative.</p>
+<h2><label for="packets">Raw packet log</label></h2>
+<div class="actions">
+<button id="copy" type="button" disabled>Copy log</button>
+<button id="clear" type="button" disabled>Clear log</button>
+</div>
+<p id="copy-status" role="status"></p>
+<textarea id="packets" rows="10" readonly spellcheck="false" aria-describedby="log-help"></textarea>
+<p class="muted" id="log-help">Latest 200 packets, timestamped in UTC. Log stays in this tab until reload. Copying puts it on your clipboard.</p>
+</main>
+</body>
+</html>
